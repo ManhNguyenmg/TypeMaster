@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ocean Breeze color palette (Production grade, 10FF inspired) */
+  --color-primary: #2a7cc7;
+  --color-secondary: #5f78a3;
+  --color-tertiary: #f0ad4e;
+  --color-neutral: #e2e8f0;
+  --color-ocean-bg: #d1e3f8;
+  --color-ocean-surface: #ffffff;
+  --color-ocean-card: #f8fafc;
+  --color-ocean-text: #2c3e50;
+  --color-ocean-muted: #64748b;
+  --color-ocean-green: #2e8b57;
+  --color-ocean-red: #dc3545;
+  --color-ocean-active-highlight: #e2e8f0;
+  
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-headline: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-label: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-2xl: 1rem;
+}
+
+@layer base {
+  body {
+    @apply bg-ocean-bg text-ocean-text font-sans antialiased;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-ocean-surface/80 backdrop-blur-md border border-black/5;
+  }
+}

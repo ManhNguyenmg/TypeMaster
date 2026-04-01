@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "username": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "createdAt": { "type": "timestamp" },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "testsCompleted": { "type": "number" },
+            "averageWpm": { "type": "number" },
+            "highestWpm": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "email", "username", "role", "createdAt"]
+    },
+    "Result": {
+      "title": "Result",
+      "description": "A typing test result",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Reference to User UID" },
+        "username": { "type": "string" },
+        "wpm": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "mistakes": { "type": "number" },
+        "time": { "type": "number" },
+        "wordCount": { "type": "number" },
+        "language": { "type": "string" },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "username", "wpm", "accuracy", "mistakes", "time", "wordCount", "language", "createdAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "A multiplayer typing match",
+      "type": "object",
+      "properties": {
+        "status": { "type": "string", "enum": ["waiting", "starting", "playing", "finished"] },
+        "creatorId": { "type": "string" },
+        "language": { "type": "string" },
+        "text": { "type": "string" },
+        "startTime": { "type": "timestamp" },
+        "createdAt": { "type": "timestamp" },
+        "players": {
+          "type": "object",
+          "description": "Map of user IDs to player state",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "username": { "type": "string" },
+              "progress": { "type": "number" },
+              "wpm": { "type": "number" },
+              "finished": { "type": "boolean" },
+              "finishTime": { "type": "timestamp" }
+            }
+          }
+        }
+      },
+      "required": ["status", "creatorId", "language", "text", "createdAt", "players"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles"
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/Result" },
+      "description": "Typing test results for leaderboard"
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Multiplayer matches"
+    }
+  }
+}
